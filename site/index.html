@@ -9,44 +9,51 @@
 <meta property="og:description" content="Live orbital risk picture: every active satellite and major debris cloud, with collision, kinetic and space-weather risk by orbital sector.">
 <meta property="og:url" content="https://ceruleanobservatory.com/">
 <meta name="theme-color" content="#04070c">
+<meta property="og:image" content="https://ceruleanobservatory.com/img/cosmic-cliffs-1280.jpg">
+<link rel="preload" as="image" href="img/cosmic-cliffs-2560.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%233aaee8'/%3E%3Cellipse cx='32' cy='32' rx='29' ry='11' fill='none' stroke='%23e6ebf0' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, observational, a little awe; one statement and a way in.
-   IDEA: the view from an observatory at night: Earth's limb below, the sky full of moving satellites.
-   PICTURE: full-screen canvas: starfield, Milky Way band, Earth's cerulean limb, satellites tracing orbits.
-   COLOUR and TYPE: near-black sky, cerulean atmosphere, white type; Montserrat wordmark, Playfair Display tagline, Source Sans 3 text.
-   LAYOUT: centred column: wordmark, tagline, three buttons, Sagan quote at the foot over the Earth. */
+   IDEA: looking up from an observatory: Webb's Cosmic Cliffs fill the sky, the tools sit in its blue.
+   PICTURE: full-bleed JWST NIRCam image of the Carina Nebula (NASA, ESA, CSA, STScI), darkened at top and bottom for legibility.
+   COLOUR and TYPE: the image's blue sky and amber cliffs, white type; Montserrat wordmark, Playfair Display tagline, Source Sans 3 text.
+   LAYOUT: centred column in the sky above the cliffs: wordmark, tagline, three buttons; Sagan quote and credits at the foot. */
 :root{--sky:#04070c;--ink:#eef2f6;--mute:#9aa6b2;--cer:#3aaee8;--line:rgba(238,242,246,.55)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--sky);color:var(--ink)}
 body{font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
-main{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:clamp(28px,6vh,64px) 20px clamp(20px,4vh,40px)}
+#sky{position:fixed;inset:0;z-index:0;background:#05070d url(img/cosmic-cliffs-2560.jpg) center 38%/cover no-repeat}
+#sky::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 42% at 50% 38%,rgba(2,6,16,.55),rgba(2,6,16,0) 70%),
+  linear-gradient(180deg,rgba(2,5,12,.55) 0%,rgba(2,5,12,.1) 30%,rgba(2,5,12,.05) 55%,rgba(2,5,12,.72) 86%,rgba(2,5,12,.9) 100%)}
+@media (max-width:900px){#sky{background-position:42% 40%}}
+@media (max-width:900px) and (max-resolution:1.5dppx){#sky{background-image:url(img/cosmic-cliffs-1280.jpg)}}
+main{position:relative;z-index:1;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:clamp(28px,6vh,64px) 20px clamp(20px,4vh,40px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
+<div id="sky" role="img" aria-label="James Webb Space Telescope image of the Cosmic Cliffs in the Carina Nebula: glowing amber clouds of gas and dust beneath a deep blue star field"></div>
 
 <style>
-.hero{align-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(18px,3.4vh,30px);padding-bottom:clamp(40px,10vh,120px)}
-.mark{margin:0;font:600 clamp(15px,2.2vw,22px)/1 Montserrat,system-ui,sans-serif;letter-spacing:.32em;padding-left:.32em}
-.tag{margin:0;font:400 clamp(44px,8.6vw,92px)/1.04 "Playfair Display",Georgia,serif;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.hero{align-self:start;margin-top:clamp(40px,11vh,130px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(18px,3.4vh,30px);padding-bottom:clamp(40px,10vh,120px)}
+.mark{margin:0;font:600 clamp(15px,2.2vw,22px)/1 Montserrat,system-ui,sans-serif;letter-spacing:.32em;padding-left:.32em;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.tag{margin:0;font:400 clamp(44px,8.6vw,92px)/1.04 "Playfair Display",Georgia,serif;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.75)}
 .rule{width:56px;height:1px;background:var(--line)}
-.lede{margin:0;max-width:34em;color:#c9d2db;font-size:clamp(16px,1.6vw,18px);text-wrap:balance}
+.lede{margin:0;max-width:34em;color:#dbe3ea;text-shadow:0 1px 10px rgba(0,0,0,.85);font-size:clamp(16px,1.6vw,18px);text-wrap:balance}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px}
 .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:220px;min-height:64px;padding:12px 26px;border:1.5px solid var(--ink);
-     font:600 14px/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:rgba(4,7,12,.35);backdrop-filter:blur(3px)}
+     font:600 14px/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:rgba(4,8,18,.5);backdrop-filter:blur(4px)}
 .btn small{font:400 13px/1.2 "Source Sans 3",system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--mute)}
 .btn.live{background:var(--ink);color:#05090f;transition:background .2s,border-color .2s,transform .2s}
 .btn.live small{color:#3c4650}
 .btn.live:hover,.btn.live:focus-visible{background:var(--cer);border-color:var(--cer);transform:translateY(-1px)}
 .btn.live:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.btn.off{border-color:rgba(238,242,246,.22);color:rgba(238,242,246,.42);cursor:not-allowed}
-.btn.off small{color:rgba(154,166,178,.7)}
+.btn.off{border-color:rgba(238,242,246,.3);color:rgba(238,242,246,.55);cursor:not-allowed}
+.btn.off small{color:rgba(190,200,210,.7)}
 @media(max-width:520px){.btns{flex-direction:column;align-items:stretch;width:min(100%,320px)}.btn{min-width:0}}
 </style>
 <main>
@@ -56,103 +63,25 @@ main{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr aut
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">Measuring risk in a crowded sky: collision, kinetic threats and space weather across every tracked object in Earth orbit.</p>
     <nav class="btns" aria-label="Cerulean tools">
-      <a class="btn live" href="https://dashboard.ceruleanobservatory.com">Dashboard<small>Live orbital risk picture</small></a>
-      <span class="btn off" role="link" aria-disabled="true">Risk Assessment<small>Coming soon</small></span>
-      <span class="btn off" role="link" aria-disabled="true">Orbit Fusion<small>Coming soon</small></span>
+      <a class="btn live" href="https://dashboard.ceruleanobservatory.com">Dashboard<small>Live Orbital View</small></a>
+      <span class="btn off" role="link" aria-disabled="true">Risk Assessment<small>Restricted Access</small></span>
+      <span class="btn off" role="link" aria-disabled="true">Orbit Fusion<small>Restricted Access</small></span>
     </nav>
   </section>
 
 <style>
 .foot{text-align:center;display:grid;gap:14px;justify-items:center}
-.foot blockquote{margin:0;max-width:40em;font:italic 400 clamp(17px,2vw,21px)/1.45 "Playfair Display",Georgia,serif;color:#dfe6ec;text-wrap:balance}
+.foot blockquote{margin:0;text-shadow:0 1px 12px rgba(0,0,0,.9);max-width:40em;font:italic 400 clamp(17px,2vw,21px)/1.45 "Playfair Display",Georgia,serif;color:#dfe6ec;text-wrap:balance}
 .foot cite{font:400 14px/1.3 "Source Sans 3",system-ui,sans-serif;font-style:normal;color:var(--mute);letter-spacing:.02em}
-.foot .legal{font-size:12px;color:#6c7884}
+.foot .legal{font-size:12px;color:#8592a0;max-width:46em}.foot .legal a{color:inherit}
 </style>
   <footer class="foot">
     <blockquote>“…to preserve and cherish the pale blue dot, the only home we’ve ever known.”</blockquote>
     <cite>Carl Sagan, <i>Pale Blue Dot</i> (1994)</cite>
-    <div class="legal">© <span id="yr">2026</span> Cerulean Observatory</div>
+    <div class="legal">© <span id="yr">2026</span> Cerulean Observatory · Image: “Cosmic Cliffs” in the Carina Nebula, James Webb Space Telescope — <a href="https://esawebb.org/images/weic2205a/">NASA, ESA, CSA, STScI</a></div>
   </footer>
 </main>
 
-<script>
-{
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  const cv = document.getElementById('sky'), cx = cv.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, dpr = 1, stars = [], sats = [], bg = null;
-  // seeded random so the sky is the same on every visit
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-  function earth() {               // Earth's limb: a huge circle whose top shows at the bottom of the screen
-    const r = Math.max(W, H) * 1.35;
-    return { x: W * 0.5, y: H + r - Math.min(H * 0.2, 190), r };
-  }
-  function build() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    seed = 7; stars = [];
-    const n = Math.round(W * H / 1500);
-    for (let i = 0; i < n; i++) stars.push({ x: rnd() * W, y: rnd() * H, r: rnd() ** 3 * 1.4 + 0.25, a: rnd() * 0.7 + 0.2, t: rnd() * 6.3 });
-    // Milky Way: a denser, dimmer band of stars across the sky
-    for (let i = 0; i < n * 1.6; i++) {
-      const u = rnd(), v = (rnd() + rnd() + rnd() - 1.5) * 0.16;
-      const x = u * W * 1.3 - W * 0.15, y = H * 0.85 - u * H * 0.75 + v * H;
-      stars.push({ x, y, r: rnd() * 0.7 + 0.15, a: rnd() * 0.45 + 0.08, t: rnd() * 6.3 });
-    }
-    // satellites on tilted ellipses around the Earth's centre (well below the screen)
-    sats = []; const E = earth();
-    const lift = Math.min(H * 0.2, 190);            // visible height of the Earth's cap
-    for (let i = 0; i < 22; i++) {
-      // ellipse tops sit between just above the limb and ~45% up the sky
-      const b = E.r + lift * (0.15 + rnd() * 0.6) + rnd() * H * 0.25, a = b * (1.05 + rnd() * 0.5), tilt = (rnd() - 0.5) * 0.12;
-      sats.push({ a, b, tilt, ph: Math.PI / 2 + (rnd() - 0.5) * 0.5, w: (0.6 + rnd() * 0.8) * (rnd() < 0.3 ? -1 : 1) * 1e-5 * Math.pow(E.r / b, 1.5) * 1000 / Math.max(W, 600) });
-    }
-    drawStatic();
-  }
-  function drawStatic() {           // sky gradient, band glow, stars, Earth: drawn once to an offscreen canvas
-    bg = document.createElement('canvas'); bg.width = W * dpr; bg.height = H * dpr;
-    const g = bg.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#03050a'); sky.addColorStop(0.7, '#060c16'); sky.addColorStop(1, '#0a1626');
-    g.fillStyle = sky; g.fillRect(0, 0, W, H);
-    g.save(); g.translate(W * 0.5, H * 0.48); g.rotate(-Math.atan2(H * 0.75, W * 1.3));
-    const band = g.createLinearGradient(0, -H * 0.22, 0, H * 0.22);
-    band.addColorStop(0, 'rgba(120,150,200,0)'); band.addColorStop(0.5, 'rgba(150,170,210,0.10)'); band.addColorStop(1, 'rgba(120,150,200,0)');
-    g.fillStyle = band; g.fillRect(-W * 1.2, -H * 0.22, W * 2.4, H * 0.44); g.restore();
-    for (const s of stars) { g.globalAlpha = s.a; g.fillStyle = '#fff'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill(); }
-    g.globalAlpha = 1;
-    const E = earth();
-    const glow = g.createRadialGradient(E.x, E.y, E.r * 0.985, E.x, E.y, E.r * 1.06);
-    glow.addColorStop(0, 'rgba(58,174,232,0.55)'); glow.addColorStop(0.35, 'rgba(58,174,232,0.16)'); glow.addColorStop(1, 'rgba(58,174,232,0)');
-    g.fillStyle = glow; g.beginPath(); g.arc(E.x, E.y, E.r * 1.06, 0, 6.283); g.fill();
-    const body = g.createRadialGradient(E.x, E.y - E.r * 0.9, E.r * 0.2, E.x, E.y, E.r);
-    body.addColorStop(0, '#0b2436'); body.addColorStop(0.92, '#061420'); body.addColorStop(1, '#0d3550');
-    g.fillStyle = body; g.beginPath(); g.arc(E.x, E.y, E.r, 0, 6.283); g.fill();
-    g.strokeStyle = 'rgba(150,215,245,0.85)'; g.lineWidth = 1.2; g.beginPath(); g.arc(E.x, E.y, E.r, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
-  }
-  function frame(t) {
-    cx.drawImage(bg, 0, 0, W, H);
-    // a few stars twinkle
-    for (let i = 0; i < stars.length; i += 23) { const s = stars[i]; const k = 0.5 + 0.5 * Math.sin(t * 0.0012 + s.t);
-      cx.globalAlpha = s.a * k * 0.9; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(s.x, s.y, s.r * 1.4, 0, 6.283); cx.fill(); }
-    const E = earth();
-    for (const o of sats) {
-      const th = o.ph + (still ? 0 : t * o.w), c = Math.cos(o.tilt), sn = Math.sin(o.tilt);
-      const ex = o.a * Math.cos(th), ey = -o.b * Math.sin(th);
-      const x = E.x + ex * c - ey * sn, y = E.y + ex * sn + ey * c;
-      const front = Math.sin(th) < 0;                 // behind the Earth on the far half of the ellipse
-      if (y > H + 4 || x < -10 || x > W + 10) continue;
-      if (!front && Math.hypot(x - E.x, y - E.y) < E.r) continue;
-      cx.globalAlpha = 0.9; cx.fillStyle = '#cfe9f7'; cx.beginPath(); cx.arc(x, y, 1.6, 0, 6.283); cx.fill();
-      cx.globalAlpha = 0.18; cx.beginPath(); cx.arc(x, y, 4.5, 0, 6.283); cx.fill();
-    }
-    cx.globalAlpha = 1;
-    if (!still) requestAnimationFrame(frame);
-  }
-  addEventListener('resize', () => { build(); if (still) frame(0); });
-  build(); requestAnimationFrame(frame);
-}
-</script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
